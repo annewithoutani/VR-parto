@@ -42,6 +42,7 @@
 [ext_resource type="PackedScene" uid="uid://lcapk57nvr3g" path="res://blender/gaze.blend" id="38_8r10p"]
 [ext_resource type="Texture2D" uid="uid://dm1wcg2muiwnf" path="res://Image/enf.png" id="38_lh3ae"]
 [ext_resource type="PackedScene" uid="uid://d37kb8plmoiyq" path="res://blender/door2.blend" id="38_p10xe"]
+[ext_resource type="PackedScene" uid="uid://baud2t86t5tt0" path="res://Model/doppler/doppler_fetal.glb" id="38_qbsyv"]
 [ext_resource type="PackedScene" uid="uid://ob85a2wrtdgv" path="res://blender/bebe.blend" id="38_sr8he"]
 [ext_resource type="Texture2D" uid="uid://6ix3y14f8jor" path="res://Image/bracelete.png" id="39_vds3v"]
 [ext_resource type="Texture2D" uid="uid://bc1jb4honi7or" path="res://Image/relogio.png" id="40_o6nug"]
@@ -631,9 +632,13 @@ size = Vector3(14.968838, 8.482681, 9.569397)
 
 [node name="Sonar" type="Node3D" parent="Start/mesa1" unique_id=308794262]
 
-[node name="Doppler" type="MeshInstance3D" parent="Start/mesa1/Sonar" unique_id=1950493395]
+[node name="Doppler" parent="Start/mesa1/Sonar" unique_id=1597556070 instance=ExtResource("38_qbsyv")]
+transform = Transform3D(-8.7422784e-08, 4.3711395e-08, -1, -1, 4.3711385e-08, 8.7422784e-08, 4.3711392e-08, 1, 4.371139e-08, 0, 0, 9.505861)
+
+[node name="doppler_fetal" type="MeshInstance3D" parent="Start/mesa1/Sonar" unique_id=1950493395]
 transform = Transform3D(0.3, 0, 0, 0, -1.3113417e-08, 0.3, 0, -0.3, -1.3113417e-08, -21.51348, 1.1677669, -6.331869)
 top_level = true
+visible = false
 mesh = SubResource("CapsuleMesh_tu74e")
 surface_material_override/0 = SubResource("StandardMaterial3D_nd61g")
 
@@ -759,14 +764,17 @@ visible = false
 
 [node name="DOPPLER" type="Node3D" parent="XROrigin3D/Direita/RightHand" unique_id=950429465]
 transform = Transform3D(-0.11825103, 0, -1.6156785, 0, 1.6199999, 0, 1.6156785, 0, -0.11825103, -42.966522, 2.6560953, -23.083649)
+visible = false
 
-[node name="Doppler2" type="MeshInstance3D" parent="XROrigin3D/Direita/RightHand/DOPPLER" unique_id=1357242152]
+[node name="doppler_fetal" type="MeshInstance3D" parent="XROrigin3D/Direita/RightHand/DOPPLER" unique_id=1357242152]
 transform = Transform3D(0.3, 0, 0, 0, -1.3113417e-08, 0.3, 0, -0.3, -1.3113417e-08, 0, 0, -0.1)
 top_level = true
 visible = false
 mesh = SubResource("CapsuleMesh_tu74e")
 skeleton = NodePath("../../../../../Start/mesa1/Sonar")
 surface_material_override/0 = SubResource("StandardMaterial3D_nd61g")
+
+[node name="Doppler" parent="XROrigin3D/Direita/RightHand/DOPPLER" unique_id=1940276225 instance=ExtResource("38_qbsyv")]
 
 [node name="FunctionTeleport" parent="XROrigin3D/Direita" unique_id=953664045 instance=ExtResource("34_5lffa")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.1)
