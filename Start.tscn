@@ -222,74 +222,76 @@ visible = false
 use_collision = true
 size = Vector3(0.5133705, 0.84542847, 0.51408386)
 
-[node name="PAREDE 2" type="CSGBox3D" parent="Start" unique_id=1744983239]
-transform = Transform3D(0.9999998, 0, 0, 0, 0.9999998, 0, 0, 0, 0.9999998, -32.3116, 3.0426931, 6.0128183)
+[node name="paredes" type="Node3D" parent="Start" unique_id=727829573]
+
+[node name="PAREDE 2" type="CSGBox3D" parent="Start/paredes" unique_id=1744983239]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, -32.3116, 3.0426931, 6.0128183)
 use_collision = true
 size = Vector3(0.001, 10, 32)
 material = SubResource("StandardMaterial3D_sr8he")
 
-[node name="PAREDE 3" type="CSGBox3D" parent="Start" unique_id=998167998]
-transform = Transform3D(0.9999998, 0, 0, 0, 0.9999998, 0, 0, 0, 0.9999998, -32.3116, 3.0426931, -26.009296)
+[node name="PAREDE 3" type="CSGBox3D" parent="Start/paredes" unique_id=998167998]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, -32.3116, 3.0426931, -26.009295)
 use_collision = true
 size = Vector3(0.001, 10, 32)
 material = SubResource("StandardMaterial3D_profp")
 
-[node name="PAREDE 11" type="CSGBox3D" parent="Start" unique_id=1230565562]
-transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, -48.016, 3.043, 15.139)
+[node name="PAREDE 11" type="CSGBox3D" parent="Start/paredes" unique_id=1230565562]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, -48.016, 3.043, 15.138999)
 use_collision = true
 size = Vector3(0.001, 10, 50.3291)
 material = SubResource("StandardMaterial3D_2apvg")
 
-[node name="PAREDE 12" type="CSGBox3D" parent="Start" unique_id=1905695610]
+[node name="PAREDE 12" type="CSGBox3D" parent="Start/paredes" unique_id=1905695610]
 transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, -48.016, 3.043, -35.191)
 use_collision = true
 size = Vector3(0.001, 10, 50.3291)
 material = SubResource("StandardMaterial3D_smn4x")
 
-[node name="PAREDE 14" type="CSGBox3D" parent="Start" unique_id=939706492]
+[node name="PAREDE 14" type="CSGBox3D" parent="Start/paredes" unique_id=939706492]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -60.858093, 3.0426931, -12.985671)
 use_collision = true
 size = Vector3(0.001, 10, 32)
 material = SubResource("StandardMaterial3D_dsitw")
 
-[node name="PAREDE 7" type="CSGBox3D" parent="Start" unique_id=280536106]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38.36149, 3.0267162, -23.013332)
+[node name="PAREDE 7" type="CSGBox3D" parent="Start/paredes" unique_id=280536106]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38.36149, 3.026716, -23.013332)
 use_collision = true
 size = Vector3(21, 10, 0.001)
 material = SubResource("StandardMaterial3D_lh3ae")
 
-[node name="PAREDE 13" type="CSGBox3D" parent="Start" unique_id=251887304]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -58.6945, 3.0267162, -10.024555)
+[node name="PAREDE 13" type="CSGBox3D" parent="Start/paredes" unique_id=251887304]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -58.694496, 3.026716, -10.024555)
 use_collision = true
 size = Vector3(21.337402, 10, 0.001)
 material = SubResource("StandardMaterial3D_qvxn3")
 
-[node name="PAREDE 5" type="CSGBox3D" parent="Start" unique_id=840587716]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.818794, 3.0267162, -10.017319)
+[node name="PAREDE 5" type="CSGBox3D" parent="Start/paredes" unique_id=840587716]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.818792, 3.026716, -10.017319)
 use_collision = true
 size = Vector3(4.0810547, 10, 0.001)
 material = SubResource("StandardMaterial3D_rncum")
 
-[node name="PAREDE 9" type="CSGBox3D" parent="Start" unique_id=324577566]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.831, 3.027, -0.949)
+[node name="PAREDE 9" type="CSGBox3D" parent="Start/paredes" unique_id=324577566]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.831, 3.027, -0.94899994)
 use_collision = true
 size = Vector3(21, 10, 0.001)
 material = SubResource("StandardMaterial3D_vds3v")
 
-[node name="PAREDE 6" type="CSGBox3D" parent="Start" unique_id=500790910]
-transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, -38.423527, 3.026716, -9.991263)
+[node name="PAREDE 6" type="CSGBox3D" parent="Start/paredes" unique_id=500790910]
+transform = Transform3D(0.9999999, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, -38.423523, 3.026716, -9.991263)
 use_collision = true
 size = Vector3(19.128418, 10, 0.001)
 material = SubResource("StandardMaterial3D_o6nug")
 
-[node name="PAREDE 8" type="CSGBox3D" parent="Start" unique_id=958482316]
-transform = Transform3D(0.9999998, 0, 0, 0, 0.9999998, 0, 0, 0, 0.9999998, -38.423527, 3.0267158, -10.043091)
+[node name="PAREDE 8" type="CSGBox3D" parent="Start/paredes" unique_id=958482316]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, -38.423523, 3.0267158, -10.043091)
 use_collision = true
 size = Vector3(19.128418, 10, 0.001)
 material = SubResource("StandardMaterial3D_rncum")
 
-[node name="PAREDE 10" type="CSGBox3D" parent="Start" unique_id=171332970]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -55.58554, 3.0267162, -0.94885015)
+[node name="PAREDE 10" type="CSGBox3D" parent="Start/paredes" unique_id=171332970]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -55.58554, 3.026716, -0.9488501)
 use_collision = true
 size = Vector3(19.13916, 10, 0.001)
 material = SubResource("StandardMaterial3D_gc3c6")
@@ -677,12 +679,15 @@ transform = Transform3D(-0.09836147, 0, -0.011225832, 0, 0.099, 0, 0.011225832, 
 transform = Transform3D(-0.09836147, 0, -0.011225832, 0, 0.099, 0, 0.011225832, 0, -0.09836147, -45.92788, 2.125416, -14.875231)
 
 [node name="TimerEspera" type="Timer" parent="Start" unique_id=547206957]
+wait_time = 30.0
 one_shot = true
 
 [node name="TimerGemido" type="Timer" parent="Start" unique_id=174855625]
+wait_time = 10.0
 one_shot = true
 
 [node name="TimerNascimento" type="Timer" parent="Start" unique_id=1997335433]
+wait_time = 20.0
 one_shot = true
 
 [node name="XROrigin3D" type="XROrigin3D" parent="." unique_id=1901430989]
