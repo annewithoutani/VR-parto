@@ -25,6 +25,7 @@
 [ext_resource type="AudioStream" uid="uid://ccgqt7rr2g0tl" path="res://sons/clique-na-ficha.mp3" id="12_g1v5n"]
 [ext_resource type="AudioStream" uid="uid://ce7seqoiru6hq" path="res://sons/toque-na-macaneta.mp3" id="12_rncum"]
 [ext_resource type="Script" uid="uid://b1nya4q3spufc" path="res://audio_stream_player_4.gd" id="15_mve4p"]
+[ext_resource type="AudioStream" uid="uid://dvnm0nq5dbu7t" path="res://sons/enfermeira.mp3" id="17_hkagx"]
 [ext_resource type="PackedScene" uid="uid://db1pb08l1qg3r" path="res://blender/hospital bed/hospital bed.blend" id="18_rd4an"]
 [ext_resource type="PackedScene" uid="uid://bx80jx3s2q3ie" path="res://blender/armchair/armchair.blend" id="29_2c8kb"]
 [ext_resource type="Texture2D" uid="uid://drtwpqlp5r5w6" path="res://Image/PLACA.png" id="30_gfgm6"]
@@ -324,6 +325,9 @@ stream = ExtResource("12_g1v5n")
 [node name="aud4" type="AudioStreamPlayer" parent="Start" unique_id=1037015437]
 stream = ExtResource("12_rncum")
 script = ExtResource("15_mve4p")
+
+[node name="aud5" type="AudioStreamPlayer" parent="Start" unique_id=1256198229]
+stream = ExtResource("17_hkagx")
 
 [node name="chao3" type="CSGBox3D" parent="Start" unique_id=1789861924]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39, 0, -12.965791)
@@ -684,7 +688,7 @@ transform = Transform3D(-0.09836147, 0, -0.011225832, 0, 0.099, 0, 0.011225832, 
 transform = Transform3D(-0.09836147, 0, -0.011225832, 0, 0.099, 0, 0.011225832, 0, -0.09836147, -45.92788, 2.125416, -14.875231)
 
 [node name="TimerEspera" type="Timer" parent="Start" unique_id=547206957]
-wait_time = 30.0
+wait_time = 40.0
 one_shot = true
 
 [node name="TimerGemido" type="Timer" parent="Start" unique_id=174855625]

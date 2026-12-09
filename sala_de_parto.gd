@@ -6,6 +6,7 @@ extends Node3D
 @onready var timer_espera: Timer = get_node_or_null("TimerEspera")
 @onready var timer_gemido: Timer = get_node_or_null("TimerGemido")
 @onready var timer_nascimento: Timer = get_node_or_null("TimerNascimento")
+@onready var audio_apresentacao: AudioStreamPlayer = get_node_or_null("aud5")
 @onready var dor_mae: AudioStreamPlayer3D = get_node_or_null("AudioStreamPlayer3D3")
 @onready var batimento: AudioStreamPlayer3D = get_node_or_null("batimento")
 @onready var bebe: Node3D = get_node_or_null("bebe")
@@ -48,6 +49,8 @@ func entrar_na_sala() -> void:
 	_ja_entrou = true
 	if _doppler_ja_usado or timer_espera == null:
 		return
+	if audio_apresentacao:
+		audio_apresentacao.play()
 	timer_espera.start()           # 30 s para usar o doppler
 	print("[sala] TimerEspera iniciado: ", timer_espera.wait_time, " s")
 
