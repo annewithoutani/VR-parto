@@ -424,16 +424,13 @@ visible = false
 use_collision = true
 size = Vector3(76.79524, 105.31201, 194.36656)
 
-[node name="hospital_bed" parent="Start" unique_id=303509457 instance=ExtResource("18_rd4an")]
-transform = Transform3D(0.2626794, 0, 2.375521, 0, 2.39, 0, -2.375521, 0, 0.2626794, -38.907463, -9.536743e-07, -18.732716)
+[node name="mulher1" parent="Start" unique_id=1056274586 instance=ExtResource("6_b54qk")]
+transform = Transform3D(2.3172376, 0.21747799, 0.18796997, -0.27036244, 2.1675565, 0.8251213, -0.097640224, -0.84060943, 2.1762495, -38.73254, 0.08829278, -18.592745)
 
-[node name="mulher1" parent="Start/hospital_bed" unique_id=1056274586 instance=ExtResource("6_b54qk")]
-transform = Transform3D(0.14716776, 0.3595897, -0.8964041, -0.11312235, 0.9069274, 0.345239, 0.9591916, 0.051787037, 0.1782501, -0.050165176, 0.12611665, 0.07918167)
-
-[node name="Human_rig" parent="Start/hospital_bed/mulher1" index="0" unique_id=2094465142]
+[node name="Human_rig" parent="Start/mulher1" index="0" unique_id=2094465142]
 transform = Transform3D(0.9994517, 0.019284483, -0.026878905, -0.02491175, 0.97335196, -0.22796147, 0.021766506, 0.22850646, 0.97329915, -0.14637756, 0.17852259, -0.40959454)
 
-[node name="Skeleton3D" parent="Start/hospital_bed/mulher1/Human_rig" index="0" unique_id=965591798]
+[node name="Skeleton3D" parent="Start/mulher1/Human_rig" index="0" unique_id=965591798]
 bones/1/rotation = Quaternion(0.5749439, 0.5517169, -0.3575597, 0.48703077)
 bones/2/rotation = Quaternion(0.5712014, 0.7133647, -0.24512678, -0.3236552)
 bones/3/rotation = Quaternion(0.036424834, 0.11935818, -0.09599812, 0.9875279)
@@ -471,45 +468,21 @@ bones/122/rotation = Quaternion(0.07376543, 0.7609374, -0.6146338, -0.19431545)
 bones/128/rotation = Quaternion(0.06654937, 0.6730379, 0.702735, -0.2208048)
 bones/132/rotation = Quaternion(-0.48894992, 0.7403976, -0.45993105, -0.03468412)
 
-[node name="btn_barriga" parent="Start/hospital_bed/mulher1" unique_id=1501922604 instance=ExtResource("3_xhal0")]
+[node name="btn_barriga" parent="Start/mulher1" unique_id=1501922604 instance=ExtResource("3_xhal0")]
 transform = Transform3D(0.2083228, -0.029699188, -0.012555815, -0.0017321575, 0.064523816, -0.40565434, 0.021610426, 0.29147002, 0.08852179, -0.18993568, 1.1215587, -0.24469185)
 visible = false
 prompt_message = "Ouvir o coração"
 
-[node name="CSGBox3D" type="CSGBox3D" parent="Start/hospital_bed" unique_id=81416100]
-transform = Transform3D(0.9999999, 0, -1.4901161e-08, 0, 0.9999999, 0, 1.4901161e-08, 0, 0.9999999, -0.035966396, 0.3348083, -0.0009784698)
+[node name="bebe" parent="Start" unique_id=96940847 instance=ExtResource("38_sr8he")]
+transform = Transform3D(-1.1997257, 0.012618828, -0.022326019, -0.022237465, 0.008486636, 1.1997639, 0.01277423, 1.1999035, -0.008250859, -22.178146, 1.264093, -11.57938)
+top_level = true
 visible = false
-use_collision = true
-size = Vector3(1.8132629, 1.6696167, 0.90234375)
+script = ExtResource("31_fdysf")
 
-[node name="Area3D" type="Area3D" parent="Start" unique_id=787002400]
-transform = Transform3D(-0.058417562, 0, -1.4388146, 0, 1.4399999, 0, 1.4388146, 0, -0.058417562, -38.895626, 2.3609731, -18.611887)
-
-[node name="proximidade" type="CollisionShape3D" parent="Start/Area3D" unique_id=215085356]
-transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1, 0, 0, 0)
-shape = SubResource("SphereShape3D_gvpdn")
-
-[node name="armchair" parent="Start" unique_id=576570127 instance=ExtResource("29_2c8kb")]
-transform = Transform3D(0.010709968, 0, 0.02802314, 0, 0.029999992, 0, -0.02802314, 0, 0.010709968, -46.382225, 0.17856964, -19.765877)
-
-[node name="CSGBox3D" type="CSGBox3D" parent="Start/armchair" unique_id=1441565511]
-transform = Transform3D(53.278553, 0, -1.9073486e-06, 0, 17.794111, 0, -2.2888184e-05, 0, -48.329323, -0.09851074, 41.643616, -1.4443359)
-visible = false
-use_collision = true
-size = Vector3(1.5312805, 5.680603, 2.0933838)
-
-[node name="CSGBox3D" type="CSGBox3D" parent="Start" unique_id=1954291372]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -48.085686, 5.983507, -5.437174)
-size = Vector3(0.11645508, 4, 1)
-material = SubResource("StandardMaterial3D_5lqkp")
-
-[node name="CSGBox3D2" type="CSGBox3D" parent="Start" unique_id=26118641]
-transform = Transform3D(-1.9670125e-08, -0.44999996, -1.9670125e-08, 0, -1.9670125e-08, 0.44999996, -0.44999996, 1.9670125e-08, 8.598084e-16, -41.88183, 3.5447006, -9.985879)
-size = Vector3(0.11645508, 3.460968, 3.7426758)
-material = SubResource("StandardMaterial3D_fkr0a")
-
-[node name="balanca" parent="Start" unique_id=1455786711 instance=ExtResource("36_dsitw")]
-transform = Transform3D(0.002445019, 7.2162077e-12, -0.001738355, 1.8002323e-18, 0.0029999998, 1.2453512e-11, 0.001738355, -1.0149694e-11, 0.002445019, -34.51072, 2.1202621, -18.8637)
+[node name="choro bebe" type="AudioStreamPlayer3D" parent="Start/bebe" unique_id=1593844875]
+transform = Transform3D(-1.2542106, -0.024022281, 0.58712935, 0.5813114, 0.1515229, 1.247982, -0.08587676, 1.3765196, -0.12712769, 0.053739548, 0.5093126, 0.08602238)
+stream = ExtResource("32_8r10p")
+script = ExtResource("10_xye84")
 
 [node name="homem1" parent="Start" unique_id=1580281409 instance=ExtResource("37_gvpdn")]
 transform = Transform3D(0.5462761, 0.10826078, -1.5425504, -0.036139976, 1.6364228, 0.10205046, 1.5459225, 0, 0.5474703, -32.018482, -0.040538006, -18.541908)
@@ -571,16 +544,43 @@ visible = false
 use_collision = true
 size = Vector3(1.3829651, 2.428955, 0.50860596)
 
-[node name="bebe" parent="Start" unique_id=96940847 instance=ExtResource("38_sr8he")]
-transform = Transform3D(-1.1997257, 0.012618828, -0.022326019, -0.022237465, 0.008486636, 1.1997639, 0.01277423, 1.1999035, -0.008250859, -22.178146, 1.3855743, -11.57938)
-top_level = true
-visible = false
-script = ExtResource("31_fdysf")
+[node name="hospital_bed" parent="Start" unique_id=303509457 instance=ExtResource("18_rd4an")]
+transform = Transform3D(0.2626794, 0, 2.375521, 0, 2.1364846, 0, -2.375521, 0, 0.2626794, -38.907463, -9.536743e-07, -18.732716)
 
-[node name="choro bebe" type="AudioStreamPlayer3D" parent="Start/bebe" unique_id=1593844875]
-transform = Transform3D(-1.2542106, -0.024022281, 0.58712935, 0.5813114, 0.1515229, 1.247982, -0.08587676, 1.3765196, -0.12712769, 0.053739548, 0.5093126, 0.08602238)
-stream = ExtResource("32_8r10p")
-script = ExtResource("10_xye84")
+[node name="CSGBox3D" type="CSGBox3D" parent="Start/hospital_bed" unique_id=81416100]
+transform = Transform3D(0.9999999, 0, -1.4901161e-08, 0, 0.9999999, 0, 1.4901161e-08, 0, 0.9999999, -0.035966396, 0.3348083, -0.0009784698)
+visible = false
+use_collision = true
+size = Vector3(1.8132629, 1.6696167, 0.90234375)
+
+[node name="Area3D" type="Area3D" parent="Start" unique_id=787002400]
+transform = Transform3D(-0.058417562, 0, -1.4388146, 0, 1.4399999, 0, 1.4388146, 0, -0.058417562, -38.895626, 2.3609731, -18.611887)
+
+[node name="proximidade" type="CollisionShape3D" parent="Start/Area3D" unique_id=215085356]
+transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("SphereShape3D_gvpdn")
+
+[node name="armchair" parent="Start" unique_id=576570127 instance=ExtResource("29_2c8kb")]
+transform = Transform3D(0.010709968, 0, 0.02802314, 0, 0.029999992, 0, -0.02802314, 0, 0.010709968, -46.382225, 0.17856964, -19.765877)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Start/armchair" unique_id=1441565511]
+transform = Transform3D(53.278553, 0, -1.9073486e-06, 0, 17.794111, 0, -2.2888184e-05, 0, -48.329323, -0.09851074, 41.643616, -1.4443359)
+visible = false
+use_collision = true
+size = Vector3(1.5312805, 5.680603, 2.0933838)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Start" unique_id=1954291372]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -48.085686, 5.983507, -5.437174)
+size = Vector3(0.11645508, 4, 1)
+material = SubResource("StandardMaterial3D_5lqkp")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Start" unique_id=26118641]
+transform = Transform3D(-1.9670125e-08, -0.44999996, -1.9670125e-08, 0, -1.9670125e-08, 0.44999996, -0.44999996, 1.9670125e-08, 8.598084e-16, -41.88183, 3.5447006, -9.985879)
+size = Vector3(0.11645508, 3.460968, 3.7426758)
+material = SubResource("StandardMaterial3D_fkr0a")
+
+[node name="balanca" parent="Start" unique_id=1455786711 instance=ExtResource("36_dsitw")]
+transform = Transform3D(0.002445019, 7.2162077e-12, -0.001738355, 1.8002323e-18, 0.0029999998, 1.2453512e-11, 0.001738355, -1.0149694e-11, 0.002445019, -34.51072, 2.1202621, -18.8637)
 
 [node name="door1" parent="Start" unique_id=1436600317 instance=ExtResource("37_sr8he")]
 transform = Transform3D(0.3833333, 0, 0, 0, 0.3833333, 0, 0, 0, 0.3833333, -40.529495, 3.9736426e-07, -0.92484266)
@@ -759,7 +759,7 @@ transform = Transform3D(-0.028172042, 0, 0.6938727, 0, 0.69444436, 0, -0.6938727
 shape = SubResource("SphereShape3D_gvpdn")
 
 [node name="PRANCH" parent="XROrigin3D/Direita/RightHand" unique_id=1591246654 instance=ExtResource("6_dsitw")]
-transform = Transform3D(-0.023458313, 0.013840916, -4.9999256, -4.179685, 2.7439923, 0.027205952, 2.7440264, 4.1797504, -0.0013037529, -0.14234829, 0.2721913, -0.17575073)
+transform = Transform3D(-0.011729157, 0.006920456, -2.4999628, -2.0898428, 1.3719959, 0.013602974, 1.3720131, 2.0898752, -0.00065187644, -0.14234829, 0.2721913, -0.17575073)
 visible = false
 
 [node name="DOPPLER" type="Node3D" parent="XROrigin3D/Direita/RightHand" unique_id=950429465]
@@ -807,6 +807,6 @@ transform = Transform3D(-0.01594604, 0, -0.23946966, 0, 0.24, 0, 0.23946966, 0, 
 [connection signal="finished" from="Start/aud3" to="Start/aud4" method="_on_aud_3_finished"]
 [connection signal="button_pressed" from="XROrigin3D/Direita" to="XROrigin3D/Direita" method="_on_button_pressed"]
 
-[editable path="Start/hospital_bed/mulher1"]
+[editable path="Start/mulher1"]
 [editable path="Start/homem1"]
 [editable path="Start/door2"]
