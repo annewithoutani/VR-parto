@@ -775,7 +775,7 @@ skeleton = NodePath("../../../../../Start/mesa1/Sonar")
 surface_material_override/0 = SubResource("StandardMaterial3D_nd61g")
 
 [node name="Doppler" parent="XROrigin3D/Direita/RightHand/DOPPLER" unique_id=1940276225 instance=ExtResource("38_qbsyv")]
-transform = Transform3D(5.7320567e-16, 1.3113417e-08, 0.3, 0.3, -1.3113417e-08, 0, 1.3113417e-08, 0.3, -1.3113417e-08, 0, 0, 0)
+transform = Transform3D(-0.025948111, -0.01307337, 0.14715904, 0.14772117, -6.457097e-09, 0.026047228, -0.0022701605, 0.14942922, 0.012874757, 0.1, -0.2, -0.1)
 
 [node name="FunctionTeleport" parent="XROrigin3D/Direita" unique_id=953664045 instance=ExtResource("34_5lffa")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.1)
