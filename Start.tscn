@@ -25,7 +25,7 @@
 [ext_resource type="AudioStream" uid="uid://ccgqt7rr2g0tl" path="res://sons/clique-na-ficha.mp3" id="12_g1v5n"]
 [ext_resource type="AudioStream" uid="uid://ce7seqoiru6hq" path="res://sons/toque-na-macaneta.mp3" id="12_rncum"]
 [ext_resource type="Script" uid="uid://b1nya4q3spufc" path="res://audio_stream_player_4.gd" id="15_mve4p"]
-[ext_resource type="AudioStream" uid="uid://dvnm0nq5dbu7t" path="res://sons/enfermeira.mp3" id="17_hkagx"]
+[ext_resource type="AudioStream" uid="uid://cwk8ugwoo8guw" path="res://sons/enfermeiro.mp3" id="17_hkagx"]
 [ext_resource type="PackedScene" uid="uid://db1pb08l1qg3r" path="res://blender/hospital bed/hospital bed.blend" id="18_rd4an"]
 [ext_resource type="PackedScene" uid="uid://bx80jx3s2q3ie" path="res://blender/armchair/armchair.blend" id="29_2c8kb"]
 [ext_resource type="Texture2D" uid="uid://drtwpqlp5r5w6" path="res://Image/PLACA.png" id="30_gfgm6"]
