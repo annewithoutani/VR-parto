@@ -50,6 +50,19 @@ func _ready() -> void:
 	bebe.hide();
 	doppler_mao.hide()
 	# ----------------------- DEBUG -----------------------
+	doppler_mao.transform = Transform3D.IDENTITY
+	$RightHand/DOPPLER/Doppler.position = Vector3(0, 0, -0.08)
+
+	# Raio: não pega Areas, alcança 2,5 m e fica visível
+	$RayCast3D.collide_with_areas = false
+	$RayCast3D.target_position = Vector3(0, 0, -2.5)
+	var laser := MeshInstance3D.new()
+	var caixa := BoxMesh.new()
+	caixa.size = Vector3(0.004, 0.004, 2.5)
+	laser.mesh = caixa
+	laser.position.z = -1.25
+	$RayCast3D.add_child(laser)
+	
 	_modo_pc = OS.is_debug_build() and OS.get_name() != "Android"
 	if _modo_pc:
 		var canvas = CanvasLayer.new()
@@ -78,37 +91,68 @@ func _physics_process(_delta: float) -> void:
 		activePointedObject = null
 
 func _on_button_pressed(name: String) -> void:
-	#print(mao.global_position);
-	#print(mae.global_position);
-	
-	#print(mao.global_position.distance_to(mae.global_position));
-	#print(name);
-	#print(activePointedObject);
-	if name=="grip_click":
-		if activePointedObject != null:
-			if activePointedObject == btn_doppler:
-				_toggle_doppler()
-				return
-			if activePointedObject == btn_barriga:
-				if segurando_doppler:
-					sala.usar_doppler()
-				return
-			if activePointedObject == button_prancheta_mesa or activePointedObject == btn_prancheta:
-				_toggle_clipboard()
-				return
+	if name == "ax_button": # botão A: calibra a altura
+		var o: XROrigin3D = get_parent()
+		o.world_scale = 1.0 if o.world_scale >= 1.7 else o.world_scale + 0.15
+		await get_tree().process_frame
+		await get_tree().process_frame
+		var cam: XRCamera3D = $"../XRCamera3D"
+		print("[altura] world_scale=", o.world_scale, " olhos=", cam.global_position.y - o.global_position.y, " origem_y=", o.global_position.y)
+		return
+	if name != "grip_click":
+		return
 
-			if activePointedObject==button_2 || activePointedObject==button_3:
-				lastRCButton.teleport_player()
-				prancheta.show();
-				pranch.hide();
-				if activePointedObject == button_3:
-					if not clipboard_instruction_started:
-						clipboard_instruction_started = true
-						await get_tree().create_timer(1.0).timeout
-						aud_3.play()
-				else:
-					_start_birth_sequence()
+	var alvo = activePointedObject
+	if alvo == null:
+		print("[grip] alvo: NADA")
+		return
+	print("[grip] alvo: ", alvo.name, " dist=", global_position.distance_to($RayCast3D.get_collision_point()))
 
+	if sala.eh_preparo(String(alvo.name)):
+		sala.clicar_preparo(String(alvo.name))
+	elif alvo == btn_doppler:
+		if not sala.preparo_ok:
+			print("[doppler] bloqueado: conclua a sequência antes de pegar")
+			return
+		_toggle_doppler()
+	elif alvo == btn_barriga:
+		if segurando_doppler:
+			sala.usar_doppler()
+	elif alvo == button_prancheta_mesa or alvo == btn_prancheta:
+		_toggle_clipboard()
+	elif alvo == button_2 or alvo == button_3:
+		_teleportar(alvo)
+		prancheta.show()
+		pranch.hide()
+		if alvo == button_2:
+			_start_birth_sequence()
+		elif not clipboard_instruction_started:
+			clipboard_instruction_started = true
+			await get_tree().create_timer(1.0).timeout
+			aud_3.play()
+
+func _teleportar(botao: Interactable) -> void:
+	if not is_instance_valid(botao.local_to_teleport):
+		print("[tp] sem destino: ", botao.name)
+		return
+	var origem: XROrigin3D = get_parent()
+	var cam: XRCamera3D = $"../XRCamera3D"
+	var destino: Vector3 = botao.local_to_teleport.global_position
+	var desvio := cam.global_position - origem.global_position
+	desvio.y = 0.0
+	print("[tp] destino=", destino, " desvio da cabeça=", desvio)
+	origem.global_position = destino - desvio
+	_conferir_teleporte(destino)
+
+func _conferir_teleporte(destino: Vector3) -> void:
+	for i in 3:
+		await get_tree().physics_frame
+	var erro: Vector3 = $"../XRCamera3D".global_position - destino
+	erro.y = 0.0
+	print("[tp] erro depois: ", erro.length(), " m")
+
+func _toggle_doppler_debug() -> void:
+	print("[doppler] visível=", doppler_mao.is_visible_in_tree(), " dist da mão=", global_position.distance_to($RightHand/DOPPLER/Doppler.global_position))
 
 func _toggle_clipboard() -> void:
 	if prancheta.is_visible_in_tree():
@@ -127,6 +171,7 @@ func _toggle_doppler() -> void:
 		# uma mão só: a prancheta volta para a mesa
 		prancheta.show()
 		pranch.hide()
+	_toggle_doppler_debug()
 
 func _start_birth_sequence() -> void:
 	if birth_started:

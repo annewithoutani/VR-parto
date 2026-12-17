@@ -382,12 +382,12 @@ transform = Transform3D(1.2915266, 0, 0, 0, 0.18694443, 0, 0, 0, 0.08572832, -38
 prompt_message = "Pegar a Prancheta"
 
 [node name="btn_prancheta" parent="Start" unique_id=769972517 instance=ExtResource("3_xhal0")]
-transform = Transform3D(1.1234046, 0, 0, 0, 1.6713414, 0, 0, 0, 0.122875534, -38.939175, 2.655023, -9.939197)
+transform = Transform3D(1.2229999, 0, 0, 0, 1.7709999, 0, 0, 0, 0.35, -38.939175, 2.655023, -9.805511)
 visible = false
 prompt_message = "Pegar a Prancheta"
 
 [node name="Button2" parent="Start" unique_id=1699863328 node_paths=PackedStringArray("local_to_teleport") instance=ExtResource("3_xhal0")]
-transform = Transform3D(0.5195019, 7.733585e-08, 0, -4.5416304e-08, 0.8846189, 0, 0, 0, -0.0038428737, -43.08233, 2.3313692, -9.668479)
+transform = Transform3D(0.5195019, 4.0676017e-08, 0, -4.5416304e-08, 0.4652794, 0, 0, 0, -0.0007237879, -43.08233, 2.4854927, -9.430402)
 visible = false
 prompt_message = "Sala de Parto"
 local_to_teleport = NodePath("dentrto da sala")
@@ -396,7 +396,7 @@ local_to_teleport = NodePath("dentrto da sala")
 transform = Transform3D(1, -5.684342e-14, 0, 1.0658141e-14, 0.9999999, 0, 0, 0, 0.9999999, -0.63601685, -2.2848425, 776.6255)
 
 [node name="Button3" parent="Start" unique_id=887271474 node_paths=PackedStringArray("local_to_teleport") instance=ExtResource("3_xhal0")]
-transform = Transform3D(-3.7449226e-08, 0, -0.58113086, 0, 0.747369, 0, 0.85673857, 0, -2.540204e-08, -48.07395, 2.1756568, -5.4685354)
+transform = Transform3D(-3.7449226e-08, 0, -0.58113086, 0, 0.5252531, 0, 0.85673857, 0, -2.540204e-08, -48.625385, 2.489839, -5.4685354)
 visible = false
 prompt_message = "Corredor"
 local_to_teleport = NodePath("corredor")
@@ -804,7 +804,6 @@ transform = Transform3D(-0.012803576, 0, -0.1062312, 0, 0.107, 0, 0.1062312, 0, 
 transform = Transform3D(-0.01594604, 0, -0.23946966, 0, 0.24, 0, 0.23946966, 0, -0.01594604, -26.34461, 1.140415, -9.3470745)
 
 [connection signal="finished" from="Start/AudioStreamPlayer3D3" to="Start/AudioStreamPlayer3D3" method="_on_finished"]
-[connection signal="finished" from="Start/batimento" to="Start" method="_on_finished"]
 [connection signal="finished" from="Start/aud1" to="Start/aud2" method="_on_audio_stream_player_finished"]
 [connection signal="finished" from="Start/aud1" to="XROrigin3D/Direita" method="_on_aud_1_finished"]
 [connection signal="finished" from="Start/aud2" to="XROrigin3D/Direita" method="_on_aud_2_finished"]
