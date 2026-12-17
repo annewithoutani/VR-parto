@@ -699,6 +699,20 @@ one_shot = true
 wait_time = 20.0
 one_shot = true
 
+[node name="ChecklistPreparo" type="Node" parent="Start" unique_id=518708647]
+
+[node name="btn_ajuda" parent="Start/ChecklistPreparo" unique_id=273595667 instance=ExtResource("3_xhal0")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.05, -21.25, 1.6, -6.462)
+
+[node name="btn_avental" parent="Start/ChecklistPreparo" unique_id=1125230512 instance=ExtResource("3_xhal0")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.05, -21.7, 1.6, -6.462)
+
+[node name="btn_escovacao" parent="Start/ChecklistPreparo" unique_id=1829485697 instance=ExtResource("3_xhal0")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.05, -22.15, 1.6, -6.462)
+
+[node name="btn_luva" parent="Start/ChecklistPreparo" unique_id=1642528697 instance=ExtResource("3_xhal0")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.05, -20.8, 1.6, -6.462)
+
 [node name="XROrigin3D" type="XROrigin3D" parent="." unique_id=1901430989]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.1, 0, -3.02)
