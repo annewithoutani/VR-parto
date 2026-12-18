@@ -72,17 +72,10 @@ func _ready() -> void:
 	doppler_mao.hide()
 	# ----------------------- DEBUG -----------------------
 	doppler_mao.transform = Transform3D.IDENTITY
-	$RightHand/DOPPLER/Doppler.position = Vector3(0, 0, -0.08)
 
-	# Raio: não pega Areas, alcança 2,5 m e fica visível
-	$RayCast3D.collide_with_areas = false
-	$RayCast3D.target_position = Vector3(0, 0, -2.5)
-	var laser := MeshInstance3D.new()
-	var caixa := BoxMesh.new()
-	caixa.size = Vector3(0.004, 0.004, 2.5)
-	laser.mesh = caixa
-	laser.position.z = -1.25
-	$RayCast3D.add_child(laser)
+	# Interação no VR apenas por proximidade da mão (desliga RayCast3D)
+	$RayCast3D.enabled = false
+	$RayCast3D.visible = false
 	
 	_modo_pc = OS.is_debug_build() and OS.get_name() != "Android"
 	if _modo_pc:
@@ -119,15 +112,8 @@ func _ready() -> void:
 	pass;
 
 func _physics_process(_delta: float) -> void:
-	var alvo_raio = null
-	if $RayCast3D.is_colliding():
-		var c = $RayCast3D.get_collider()
-		if c and c.has_method("teleport_player"):
-			lastRCButton = c
-		alvo_raio = c
-
 	var perto := _interativo_mais_perto()
-	var novo = perto if perto != null else alvo_raio
+	var novo = perto
 	if novo != null:
 		_alvo_recente = novo
 		_alvo_recente_ms = Time.get_ticks_msec()
@@ -137,9 +123,9 @@ func _physics_process(_delta: float) -> void:
 		_destacar(novo)
 		if novo != null:
 			trigger_haptic_pulse("haptic", 0.0, 0.3, 0.05, 0.0)
-			print("[alvo] ", novo.name, " (", "mão" if perto != null else "raio", ")")
+			print("[alvo] ", novo.name, " (mão)")
 
-	_log_botao2(alvo_raio, novo)
+	_log_botao2(null, novo)
 
 func _on_button_pressed(name: String) -> void:
 	if name == "ax_button": # botão A: calibra a altura
@@ -167,9 +153,7 @@ func _on_button_pressed(name: String) -> void:
 		return
 	
 	var dist_texto := ""
-	if $RayCast3D.is_colliding() and $RayCast3D.get_collider() == alvo:
-		dist_texto = " dist=" + str(global_position.distance_to($RayCast3D.get_collision_point()))
-	elif alvo is Node3D:
+	if alvo is Node3D:
 		dist_texto = " dist_mao=" + str(_ponto_mao().distance_to(alvo.global_position))
 
 	print("[grip] alvo: ", alvo.name, dist_texto)
@@ -207,7 +191,6 @@ func _ao_iniciar_xr() -> void:
 	await get_tree().create_timer(0.5).timeout
 	if not is_inside_tree():
 		return
-	_colocar_cabeca_em(_spawn)
 
 func _teleportar(botao: Interactable) -> void:
 	var destino: Vector3
@@ -237,6 +220,8 @@ func _chao_em(p: Vector3) -> float:
 	var q := PhysicsRayQueryParameters3D.create(p + Vector3.UP * 2.0, p + Vector3.DOWN * 3.0)
 	q.collision_mask = 1
 	var r := get_world_3d().direct_space_state.intersect_ray(q)
+	if r.is_empty():
+		print("[chao] vazio em ", p)
 	return r["position"].y if not r.is_empty() else p.y
 
 func _conferir_posicao(destino: Vector3) -> void:

@@ -180,8 +180,7 @@ func _errar_sequencia() -> void:
 			for nome in TEXTOS_ETAPAS:
 				_pintar_etapa(nome, cor)
 			await get_tree().create_timer(0.25).timeout
-	if _chamou_ajuda:
-		_pintar_etapa(ETAPA_LIVRE, Color.GREEN)
+	_chamou_ajuda = false
 	_piscando_erro = false
 
 func _concluir_sequencia() -> void:
@@ -193,7 +192,7 @@ func _concluir_sequencia() -> void:
 	for nome in TEXTOS_ETAPAS:
 		var q := get_node_or_null(CHECKLIST + "/" + nome)
 		if q != null:
-			q.visible = false
+			q.queue_free()
 	_iniciar_espera()
 
 func _iniciar_espera() -> void:

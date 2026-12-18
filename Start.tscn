@@ -52,6 +52,7 @@
 [ext_resource type="PackedScene" uid="uid://c4kihrv47l3in" path="res://blender/mesa2.blend" id="43_lh3ae"]
 [ext_resource type="PackedScene" uid="uid://s0vtjt7lxh4d" path="res://blender/mucambo.blend" id="46_o6nug"]
 [ext_resource type="PackedScene" uid="uid://q2os13plr4d8" path="res://blender/uniforme.blend" id="47_gc3c6"]
+[ext_resource type="PackedScene" uid="uid://ckusbfwehq7ey" path="res://Model/doppler/doppler_sonar.glb" id="49_svlag"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sr8he"]
 albedo_color = Color(1.351, 1.495, 1.495, 1)
@@ -191,14 +192,6 @@ offsets = PackedFloat32Array(0.9958159, 1)
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_fkr0a"]
 gradient = SubResource("Gradient_gc3c6")
 width = 213
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_tu74e"]
-radius = 0.20019531
-height = 1.415741
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nd61g"]
-vertex_color_is_srgb = true
-albedo_color = Color(0.3599284, 0.7844335, 0.79441106, 1)
 
 [node name="World" type="Node3D" unique_id=326377486]
 
@@ -774,19 +767,11 @@ transform = Transform3D(-0.011729157, 0.006920456, -2.4999628, -2.0898428, 1.371
 visible = false
 
 [node name="DOPPLER" type="Node3D" parent="XROrigin3D/Direita/RightHand" unique_id=950429465]
-transform = Transform3D(-0.11825103, 0, -1.6156785, 0, 1.6199999, 0, 1.6156785, 0, -0.11825103, -42.966522, 2.6560953, -23.083649)
+transform = Transform3D(-0.11825103, 0, -1.6156785, 0, 1.6199999, 0, 1.6156785, 0, -0.11825103, 0, 0, 0)
 visible = false
 
-[node name="doppler_fetal" type="MeshInstance3D" parent="XROrigin3D/Direita/RightHand/DOPPLER" unique_id=1357242152]
-transform = Transform3D(0.3, 0, 0, 0, -1.3113417e-08, 0.3, 0, -0.3, -1.3113417e-08, 0, 0, -0.1)
-top_level = true
-visible = false
-mesh = SubResource("CapsuleMesh_tu74e")
-skeleton = NodePath("../../../../../Start/mesa1/Sonar")
-surface_material_override/0 = SubResource("StandardMaterial3D_nd61g")
-
-[node name="Doppler" parent="XROrigin3D/Direita/RightHand/DOPPLER" unique_id=1940276225 instance=ExtResource("38_qbsyv")]
-transform = Transform3D(-0.025948111, -0.01307337, 0.14715904, 0.14772117, -6.457097e-09, 0.026047228, -0.0022701605, 0.14942922, 0.012874757, 0.1, -0.2, -0.1)
+[node name="Doppler" parent="XROrigin3D/Direita/RightHand/DOPPLER" unique_id=359627391 instance=ExtResource("49_svlag")]
+transform = Transform3D(0.029125914, -0.008715582, 0.09526658, 0.09563048, -4.180141e-09, -0.02923717, 0.0025481933, 0.09961947, 0.008334751, -0.17, 0.07, -0.05)
 
 [node name="FunctionTeleport" parent="XROrigin3D/Direita" unique_id=953664045 instance=ExtResource("34_5lffa")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.1)
