@@ -387,22 +387,22 @@ visible = false
 prompt_message = "Pegar a Prancheta"
 
 [node name="Button2" parent="Start" unique_id=1699863328 node_paths=PackedStringArray("local_to_teleport") instance=ExtResource("3_xhal0")]
-transform = Transform3D(0.5195019, 4.0676017e-08, 0, -4.5416304e-08, 0.4652794, 0, 0, 0, -0.0007237879, -43.08233, 2.4854927, -9.430402)
+transform = Transform3D(-0.61185664, -1.6625425e-07, 0, 9.238778e-08, -1.1010519, 0, 0, 0, 1, -42.98214, 2.1671808, -9.500655)
 visible = false
 prompt_message = "Sala de Parto"
-local_to_teleport = NodePath("dentrto da sala")
+local_to_teleport = NodePath("dentro da sala")
 
-[node name="dentrto da sala" type="Marker3D" parent="Start/Button2" unique_id=1939784644]
-transform = Transform3D(1, -5.684342e-14, 0, 1.0658141e-14, 0.9999999, 0, 0, 0, 0.9999999, -0.63601685, -2.2848425, 776.6255)
+[node name="dentro da sala" type="Marker3D" parent="Start/Button2" unique_id=1939784644]
+transform = Transform3D(-0.8490581, 4.8343573e-08, 0, -2.9995277e-08, -0.4225771, 0, 0, 0, -0.00072378776, -4.93145, 2.220262, -2.699585)
 
 [node name="Button3" parent="Start" unique_id=887271474 node_paths=PackedStringArray("local_to_teleport") instance=ExtResource("3_xhal0")]
-transform = Transform3D(-3.7449226e-08, 0, -0.58113086, 0, 0.5252531, 0, 0.85673857, 0, -2.540204e-08, -48.625385, 2.489839, -5.4685354)
+transform = Transform3D(-3.9320277e-08, 0, -0.58113086, 0, 1.3440058, 0, 0.89954305, 0, -2.5402034e-08, -48.329937, 2.0018375, -5.450117)
 visible = false
 prompt_message = "Corredor"
 local_to_teleport = NodePath("corredor")
 
 [node name="corredor" type="Marker3D" parent="Start/Button3" unique_id=1664393716]
-transform = Transform3D(-1.7940451e-08, -3.4421246e-15, -0.0031337128, -4.2919854e-08, 1.0774643, 0, -1.2804675, -2.4567603e-07, 4.273508e-10, -0.13199997, -2.588009, -1.3954468)
+transform = Transform3D(-1.708676e-08, -3.2783305e-15, -0.0029845953, -1.6773578e-08, 0.4210856, 0, -1.2804674, -2.45676e-07, 4.2735077e-10, -0.132, -2.588, -1.395)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="Start" unique_id=1524382135]
 environment = SubResource("Environment_gx2gx")

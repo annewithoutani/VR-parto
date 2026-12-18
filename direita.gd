@@ -12,7 +12,32 @@ const MOSTRAR_SE_ESCONDIDO := ["Button2", "Button3", "btn_barriga", "btn_doppler
 const ALCANCE_ESPECIAL := {"Button2": 0.25, "Button3": 0.20}
 const GRACA_MS := 250
 
-var _mat_destaque: StandardMaterial3D
+const SHADER_BORDA := """
+shader_type spatial;
+render_mode unshaded, cull_front;
+
+uniform vec4 cor : source_color = vec4(1.0, 0.85, 0.1, 1.0);
+uniform float espessura = 0.01;   // metros no mundo
+uniform bool caixa = false;
+
+void vertex() {
+	vec3 s = max(vec3(length(MODEL_MATRIX[0].xyz), length(MODEL_MATRIX[1].xyz), length(MODEL_MATRIX[2].xyz)), vec3(0.00001));
+	vec3 dir = normalize(NORMAL);
+	if (caixa) {
+		dir = sign(VERTEX);
+	}
+	VERTEX += dir * espessura / s;
+}
+
+void fragment() {
+	ALBEDO = cor.rgb;
+}
+"""
+
+var _mat_borda: ShaderMaterial
+var _mat_borda_caixa: ShaderMaterial
+var _borda_pc := false
+
 var _destacado: Node3D = null
 var _overlays_orig := {}
 var _forcou_visivel := false
@@ -104,12 +129,8 @@ func _ready() -> void:
 	else:
 		_coletar_interativos(get_tree().current_scene)
 	
-	_mat_destaque = StandardMaterial3D.new()
-	_mat_destaque.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	_mat_destaque.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	_mat_destaque.cull_mode = BaseMaterial3D.CULL_DISABLED
-	_mat_destaque.albedo_color = Color(1.0, 0.85, 0.2, 0.45)
-
+	_criar_materiais_borda()
+	
 	if is_instance_valid(button_2):
 		print("[b2] layer=", button_2.collision_layer, " escala mundo=", button_2.global_transform.basis.get_scale(), " pos=", button_2.global_position)
 
@@ -343,7 +364,7 @@ func _destacar(alvo) -> void:
 	for m in _malhas_de(alvo):
 		if is_instance_valid(m):
 			_overlays_orig[m] = m.material_overlay
-			m.material_overlay = _mat_destaque
+			m.material_overlay = _mat_borda_caixa if m.mesh is BoxMesh else _mat_borda
 
 func _remover_destaque() -> void:
 	for m in _overlays_orig:
@@ -354,6 +375,15 @@ func _remover_destaque() -> void:
 		_destacado.visible = false
 	_forcou_visivel = false
 	_destacado = null
+
+func _criar_materiais_borda() -> void:
+	var sh := Shader.new()
+	sh.code = SHADER_BORDA
+	_mat_borda = ShaderMaterial.new()
+	_mat_borda.shader = sh
+	_mat_borda_caixa = ShaderMaterial.new()
+	_mat_borda_caixa.shader = sh
+	_mat_borda_caixa.set_shader_parameter("caixa", true)
 
 func _malhas_de(no: Node) -> Array[MeshInstance3D]:
 	var r: Array[MeshInstance3D] = []
@@ -406,6 +436,11 @@ func _process(delta: float) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not _modo_pc:
 		return
+	if event is InputEventKey:
+		var k := event as InputEventKey
+		if k.pressed and not k.echo and k.keycode == KEY_H:
+			_alternar_borda_pc()
+			return
 	if event is InputEventMouseButton and event.is_pressed():
 		if event.button_index == MOUSE_BUTTON_WHEEL_UP or event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
 			var passo := 0.05 if event.button_index == MOUSE_BUTTON_WHEEL_UP else -0.05
@@ -439,6 +474,24 @@ func _mirar() -> Dictionary:
 	if corpo is CollisionObject3D:
 		consulta.exclude = [corpo.get_rid()]
 	return get_world_3d().direct_space_state.intersect_ray(consulta)
+
+func _alternar_borda_pc() -> void:
+	_borda_pc = not _borda_pc
+	if not _borda_pc:
+		_remover_destaque()
+		print("[borda] desligada")
+		return
+	var r := _mirar()
+	if r.is_empty():
+		_borda_pc = false
+		print("[borda] nada na mira")
+		return
+	var alvo = r["collider"]
+	_destacar(alvo)
+	if alvo is Interactable:
+		print("[borda] ligada em ", alvo.name, " layer=", alvo.collision_layer)
+	else:
+		print("[borda] ", alvo.name, " não é Interactable, sem borda")
 
 func _desenhar_mira() -> void:
 	if not is_instance_valid(_debug_control):
