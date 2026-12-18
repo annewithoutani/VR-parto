@@ -122,7 +122,7 @@ func _on_timer_nascimento_timeout() -> void:
 	if bebe and bebe.has_method("start_birth_sequence"):
 		bebe.call("start_birth_sequence")
 	else:
-		push_error("[sala] o bebe não tem start_birth_equence")
+		push_error("[sala] o bebe não tem start_birth_sequence")
 
 func eh_preparo(nome: String) -> bool:
 	return nome == ETAPA_LIVRE or nome in ORDEM_PARAMENTACAO

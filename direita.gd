@@ -2,6 +2,26 @@ extends XRController3D
 
 #region var
 
+const ALCANCE_MAO := 0.25
+const COOLDOWN_MS := 800
+const DESTINOS := {
+	"Button2": Vector3(-25.5, 0.0, -7.5),
+	"Button3": Vector3(-26.4, 0.0, -3.2),
+}
+const MOSTRAR_SE_ESCONDIDO := ["Button2", "Button3", "btn_barriga", "btn_doppler"]
+const ALCANCE_ESPECIAL := {"Button2": 0.25, "Button3": 0.20}
+const GRACA_MS := 250
+
+var _mat_destaque: StandardMaterial3D
+var _destacado: Node3D = null
+var _overlays_orig := {}
+var _forcou_visivel := false
+var _alvo_recente = null
+var _alvo_recente_ms := 0
+var _b2_log_ms := 0
+var _interativos: Array[Interactable] = []
+var _ultimo_uso := {}
+var _spawn := Vector3.ZERO
 var activePointedObject = null
 var lastRCButton : StaticBody3D
 var birth_started := false
@@ -79,16 +99,50 @@ func _ready() -> void:
 		doppler_mao.top_level = true
 	# --------------------- FIM DEBUG ---------------------
 	#connect("grip_click", btnPressedOnRightCntrler);
+	if is_instance_valid(sala):
+		_coletar_interativos(sala)
+	else:
+		_coletar_interativos(get_tree().current_scene)
+	
+	_mat_destaque = StandardMaterial3D.new()
+	_mat_destaque.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_mat_destaque.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	_mat_destaque.cull_mode = BaseMaterial3D.CULL_DISABLED
+	_mat_destaque.albedo_color = Color(1.0, 0.85, 0.2, 0.45)
+
+	if is_instance_valid(button_2):
+		print("[b2] layer=", button_2.collision_layer, " escala mundo=", button_2.global_transform.basis.get_scale(), " pos=", button_2.global_position)
+
+	var origem: XROrigin3D = get_parent()
+	_spawn = origem.global_position
+	if origem.has_signal("xr_started"):
+		origem.connect("xr_started", _ao_iniciar_xr)
+	else:
+		_ao_iniciar_xr()
 	pass;
 
 func _physics_process(_delta: float) -> void:
+	var alvo_raio = null
 	if $RayCast3D.is_colliding():
-		var c = $RayCast3D.get_collider();
-		if c.has_method("teleport_player"):
+		var c = $RayCast3D.get_collider()
+		if c and c.has_method("teleport_player"):
 			lastRCButton = c
-		activePointedObject = c
-	else:
-		activePointedObject = null
+		alvo_raio = c
+
+	var perto := _interativo_mais_perto()
+	var novo = perto if perto != null else alvo_raio
+	if novo != null:
+		_alvo_recente = novo
+		_alvo_recente_ms = Time.get_ticks_msec()
+
+	if novo != activePointedObject:
+		activePointedObject = novo
+		_destacar(novo)
+		if novo != null:
+			trigger_haptic_pulse("haptic", 0.0, 0.3, 0.05, 0.0)
+			print("[alvo] ", novo.name, " (", "mão" if perto != null else "raio", ")")
+
+	_log_botao2(alvo_raio, novo)
 
 func _on_button_pressed(name: String) -> void:
 	if name == "ax_button": # botão A: calibra a altura
@@ -99,14 +153,35 @@ func _on_button_pressed(name: String) -> void:
 		var cam: XRCamera3D = $"../XRCamera3D"
 		print("[altura] world_scale=", o.world_scale, " olhos=", cam.global_position.y - o.global_position.y, " origem_y=", o.global_position.y)
 		return
+	
+	if name == "by_button": # botão B: volta ao spawn
+		_colocar_cabeca_em(_spawn)
+		return
+	
 	if name != "grip_click":
 		return
 
 	var alvo = activePointedObject
+	if alvo == null and is_instance_valid(_alvo_recente) and Time.get_ticks_msec() - _alvo_recente_ms < GRACA_MS:
+		alvo = _alvo_recente
+		print("[grip] usando alvo recente: ", alvo.name)
 	if alvo == null:
 		print("[grip] alvo: NADA")
 		return
-	print("[grip] alvo: ", alvo.name, " dist=", global_position.distance_to($RayCast3D.get_collision_point()))
+	
+	var dist_texto := ""
+	if $RayCast3D.is_colliding() and $RayCast3D.get_collider() == alvo:
+		dist_texto = " dist=" + str(global_position.distance_to($RayCast3D.get_collision_point()))
+	elif alvo is Node3D:
+		dist_texto = " dist_mao=" + str(_ponto_mao().distance_to(alvo.global_position))
+
+	print("[grip] alvo: ", alvo.name, dist_texto)
+	
+	var agora := Time.get_ticks_msec()
+	if agora - _ultimo_uso.get(alvo, -100000) < COOLDOWN_MS:
+		print("[grip] ignorado (cooldown): ", alvo.name)
+		return
+	_ultimo_uso[alvo] = agora
 
 	if sala.eh_preparo(String(alvo.name)):
 		sala.clicar_preparo(String(alvo.name))
@@ -131,25 +206,79 @@ func _on_button_pressed(name: String) -> void:
 			await get_tree().create_timer(1.0).timeout
 			aud_3.play()
 
+func _ao_iniciar_xr() -> void:
+	await get_tree().create_timer(0.5).timeout
+	if not is_inside_tree():
+		return
+	_colocar_cabeca_em(_spawn)
+
 func _teleportar(botao: Interactable) -> void:
-	if not is_instance_valid(botao.local_to_teleport):
+	var destino: Vector3
+	if DESTINOS.has(String(botao.name)):
+		destino = DESTINOS[String(botao.name)]
+	elif is_instance_valid(botao.local_to_teleport):
+		destino = botao.local_to_teleport.global_position
+	else:
 		print("[tp] sem destino: ", botao.name)
 		return
+	_colocar_cabeca_em(destino)
+
+func _colocar_cabeca_em(destino: Vector3) -> void:
 	var origem: XROrigin3D = get_parent()
 	var cam: XRCamera3D = $"../XRCamera3D"
-	var destino: Vector3 = botao.local_to_teleport.global_position
+	destino.y = _chao_em(destino)
 	var desvio := cam.global_position - origem.global_position
 	desvio.y = 0.0
-	print("[tp] destino=", destino, " desvio da cabeça=", desvio)
 	origem.global_position = destino - desvio
-	_conferir_teleporte(destino)
+	var corpo := get_node_or_null("../PlayerBody")
+	if corpo and "velocity" in corpo:
+		corpo.velocity = Vector3.ZERO
+	print("[tp] destino=", destino, " desvio da cabeça=", desvio)
+	_conferir_posicao(destino)
 
-func _conferir_teleporte(destino: Vector3) -> void:
+func _chao_em(p: Vector3) -> float:
+	var q := PhysicsRayQueryParameters3D.create(p + Vector3.UP * 2.0, p + Vector3.DOWN * 3.0)
+	q.collision_mask = 1
+	var r := get_world_3d().direct_space_state.intersect_ray(q)
+	return r["position"].y if not r.is_empty() else p.y
+
+func _conferir_posicao(destino: Vector3) -> void:
 	for i in 3:
 		await get_tree().physics_frame
+		if not is_inside_tree():
+			return
 	var erro: Vector3 = $"../XRCamera3D".global_position - destino
 	erro.y = 0.0
-	print("[tp] erro depois: ", erro.length(), " m")
+	print("[tp] erro depois: ", erro.length(), " m", "  <-- ALTO: parede/colisão?" if erro.length() > 0.25 else "")
+
+func _coletar_interativos(no: Node) -> void:
+	for filho in no.get_children():
+		if filho is Interactable:
+			_interativos.append(filho)
+		_coletar_interativos(filho)
+
+func _ponto_mao() -> Vector3:
+	return global_position + (-global_transform.basis.z).normalized() * 0.05
+
+func _distancia_ate(b: Interactable) -> float:
+	var mao_pos := _ponto_mao()
+	var local := b.to_local(mao_pos)
+	var na_caixa := local.clamp(Vector3(-0.5, -0.5, -0.5), Vector3(0.5, 0.5, 0.5))
+	return mao_pos.distance_to(b.to_global(na_caixa))
+
+func _interativo_mais_perto() -> Interactable:
+	if _modo_pc:
+		return null
+	var melhor: Interactable = null
+	var menor_folga := 0.0
+	for b in _interativos:
+		if not is_instance_valid(b):
+			continue
+		var folga : float = _distancia_ate(b) - ALCANCE_ESPECIAL.get(String(b.name), ALCANCE_MAO)
+		if folga < menor_folga:
+			menor_folga = folga
+			melhor = b
+	return melhor
 
 func _toggle_doppler_debug() -> void:
 	print("[doppler] visível=", doppler_mao.is_visible_in_tree(), " dist da mão=", global_position.distance_to($RightHand/DOPPLER/Doppler.global_position))
@@ -202,6 +331,49 @@ func _on_aud_2_finished() -> void:
 	#color.hide();
 
 #var dist = global_position.distance_to(target.global_position)
+
+func _destacar(alvo) -> void:
+	_remover_destaque()
+	if not (alvo is Interactable):
+		return
+	_destacado = alvo
+	if not alvo.is_visible_in_tree() and String(alvo.name) in MOSTRAR_SE_ESCONDIDO:
+		alvo.visible = true
+		_forcou_visivel = true
+	for m in _malhas_de(alvo):
+		if is_instance_valid(m):
+			_overlays_orig[m] = m.material_overlay
+			m.material_overlay = _mat_destaque
+
+func _remover_destaque() -> void:
+	for m in _overlays_orig:
+		if is_instance_valid(m):
+			m.material_overlay = _overlays_orig[m]
+	_overlays_orig.clear()
+	if _forcou_visivel and is_instance_valid(_destacado):
+		_destacado.visible = false
+	_forcou_visivel = false
+	_destacado = null
+
+func _malhas_de(no: Node) -> Array[MeshInstance3D]:
+	var r: Array[MeshInstance3D] = []
+	for f in no.get_children():
+		if f is MeshInstance3D:
+			r.append(f)
+		r.append_array(_malhas_de(f))
+	return r
+
+func _log_botao2(alvo_raio, ativo) -> void:
+	if _modo_pc or not is_instance_valid(button_2) or Time.get_ticks_msec() - _b2_log_ms < 400:
+		return
+	var d := _distancia_ate(button_2)
+	if d > 0.6:
+		return
+	_b2_log_ms = Time.get_ticks_msec()
+	print("[b2] mão=", snappedf(d, 0.01), " raio=", alvo_raio.name if alvo_raio != null else "NADA", " ativo=", ativo.name if ativo != null else "NADA")
+
+func _exit_tree() -> void:
+	_remover_destaque()
 
 # ----------------------- DEBUG -----------------------
 const VELOCIDADE_TESTE := 3.0
