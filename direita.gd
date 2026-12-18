@@ -12,35 +12,11 @@ const MOSTRAR_SE_ESCONDIDO := ["Button2", "Button3", "btn_barriga", "btn_doppler
 const ALCANCE_ESPECIAL := {"Button2": 0.25, "Button3": 0.20}
 const GRACA_MS := 250
 
-const SHADER_BORDA := """
-shader_type spatial;
-render_mode unshaded, cull_front;
-
-uniform vec4 cor : source_color = vec4(1.0, 0.85, 0.1, 1.0);
-uniform float espessura = 0.01;   // metros no mundo
-uniform bool caixa = false;
-
-void vertex() {
-	vec3 s = max(vec3(length(MODEL_MATRIX[0].xyz), length(MODEL_MATRIX[1].xyz), length(MODEL_MATRIX[2].xyz)), vec3(0.00001));
-	vec3 dir = normalize(NORMAL);
-	if (caixa) {
-		dir = sign(VERTEX);
-	}
-	VERTEX += dir * espessura / s;
-}
-
-void fragment() {
-	ALBEDO = cor.rgb;
-}
-"""
-
-var _mat_borda: ShaderMaterial
-var _mat_borda_caixa: ShaderMaterial
+var _foco_box: MeshInstance3D
+var _foco_borda: MeshInstance3D
 var _borda_pc := false
 
 var _destacado: Node3D = null
-var _overlays_orig := {}
-var _forcou_visivel := false
 var _alvo_recente = null
 var _alvo_recente_ms := 0
 var _b2_log_ms := 0
@@ -129,7 +105,7 @@ func _ready() -> void:
 	else:
 		_coletar_interativos(get_tree().current_scene)
 	
-	_criar_materiais_borda()
+	_configurar_foco_visual()
 	
 	if is_instance_valid(button_2):
 		print("[b2] layer=", button_2.collision_layer, " escala mundo=", button_2.global_transform.basis.get_scale(), " pos=", button_2.global_position)
@@ -355,35 +331,77 @@ func _on_aud_2_finished() -> void:
 
 func _destacar(alvo) -> void:
 	_remover_destaque()
-	if not (alvo is Interactable):
+	if not (alvo is Interactable) or not is_instance_valid(_foco_box):
 		return
 	_destacado = alvo
-	if not alvo.is_visible_in_tree() and String(alvo.name) in MOSTRAR_SE_ESCONDIDO:
-		alvo.visible = true
-		_forcou_visivel = true
-	for m in _malhas_de(alvo):
-		if is_instance_valid(m):
-			_overlays_orig[m] = m.material_overlay
-			m.material_overlay = _mat_borda_caixa if m.mesh is BoxMesh else _mat_borda
+	var n: Node3D = alvo
+	var xf := Transform3D(Basis.IDENTITY, n.global_position)
+	var s := n.global_transform.basis.get_scale().abs()
+	var escala := Vector3(maxf(s.x, 0.06), maxf(s.y, 0.06), maxf(s.z, 0.06))
+	_foco_box.global_transform = xf
+	_foco_box.scale = escala
+	_foco_box.visible = true
+	if is_instance_valid(_foco_borda):
+		_foco_borda.global_transform = xf
+		_foco_borda.scale = escala
+		_foco_borda.visible = true
 
 func _remover_destaque() -> void:
-	for m in _overlays_orig:
-		if is_instance_valid(m):
-			m.material_overlay = _overlays_orig[m]
-	_overlays_orig.clear()
-	if _forcou_visivel and is_instance_valid(_destacado):
-		_destacado.visible = false
-	_forcou_visivel = false
+	if is_instance_valid(_foco_box):
+		_foco_box.visible = false
+	if is_instance_valid(_foco_borda):
+		_foco_borda.visible = false
 	_destacado = null
 
-func _criar_materiais_borda() -> void:
-	var sh := Shader.new()
-	sh.code = SHADER_BORDA
-	_mat_borda = ShaderMaterial.new()
-	_mat_borda.shader = sh
-	_mat_borda_caixa = ShaderMaterial.new()
-	_mat_borda_caixa.shader = sh
-	_mat_borda_caixa.set_shader_parameter("caixa", true)
+func _configurar_foco_visual() -> void:
+	var mat := StandardMaterial3D.new()
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	mat.no_depth_test = true
+	mat.albedo_color = Color(0.1, 0.95, 1.0, 0.06)
+
+	var box := BoxMesh.new()
+	box.size = Vector3.ONE
+	box.material = mat
+
+	_foco_box = MeshInstance3D.new()
+	_foco_box.name = "FocoMira"
+	_foco_box.top_level = true
+	_foco_box.visible = false
+	_foco_box.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_foco_box.mesh = box
+	add_child(_foco_box)
+	var mat_borda := StandardMaterial3D.new()
+	mat_borda.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat_borda.no_depth_test = true
+	mat_borda.albedo_color = Color(0.1, 0.95, 1.0, 0.95)
+
+	var imm := ImmediateMesh.new()
+	var h := 0.5
+	var pts := [
+		Vector3(-h, -h, -h), Vector3(h, -h, -h), Vector3(h, h, -h), Vector3(-h, h, -h),
+		Vector3(-h, -h, h),  Vector3(h, -h, h),  Vector3(h, h, h),  Vector3(-h, h, h),
+	]
+	var arestas := [
+		[0, 1], [1, 2], [2, 3], [3, 0],
+		[4, 5], [5, 6], [6, 7], [7, 4],
+		[0, 4], [1, 5], [2, 6], [3, 7],
+	]
+	imm.surface_begin(Mesh.PRIMITIVE_LINES)
+	for e in arestas:
+		imm.surface_add_vertex(pts[e[0]])
+		imm.surface_add_vertex(pts[e[1]])
+	imm.surface_end()
+
+	_foco_borda = MeshInstance3D.new()
+	_foco_borda.name = "FocoBorda"
+	_foco_borda.top_level = true
+	_foco_borda.visible = false
+	_foco_borda.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_foco_borda.mesh = imm
+	_foco_borda.material_override = mat_borda
+	add_child(_foco_borda)
 
 func _malhas_de(no: Node) -> Array[MeshInstance3D]:
 	var r: Array[MeshInstance3D] = []

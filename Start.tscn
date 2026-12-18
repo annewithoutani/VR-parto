@@ -185,6 +185,13 @@ albedo_color = Color(0.72037584, 0.9999998, 0.99700314, 1)
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8r10p"]
 albedo_color = Color(1, 0.49748617, 0.47316623, 1)
 
+[sub_resource type="Gradient" id="Gradient_gc3c6"]
+offsets = PackedFloat32Array(0.9958159, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_fkr0a"]
+gradient = SubResource("Gradient_gc3c6")
+width = 213
+
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_tu74e"]
 radius = 0.20019531
 height = 1.415741
@@ -192,13 +199,6 @@ height = 1.415741
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nd61g"]
 vertex_color_is_srgb = true
 albedo_color = Color(0.3599284, 0.7844335, 0.79441106, 1)
-
-[sub_resource type="Gradient" id="Gradient_gc3c6"]
-offsets = PackedFloat32Array(0.9958159, 1)
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_fkr0a"]
-gradient = SubResource("Gradient_gc3c6")
-width = 213
 
 [node name="World" type="Node3D" unique_id=326377486]
 
@@ -637,17 +637,10 @@ size = Vector3(14.968838, 8.482681, 9.569397)
 [node name="Sonar" type="Node3D" parent="Start/mesa1" unique_id=308794262]
 
 [node name="Doppler" parent="Start/mesa1/Sonar" unique_id=1597556070 instance=ExtResource("38_qbsyv")]
-transform = Transform3D(-8.7422784e-08, 4.3711395e-08, -1, -1, 4.3711385e-08, 8.7422784e-08, 4.3711392e-08, 1, 4.371139e-08, 0, 0, 9.505861)
-
-[node name="doppler_fetal" type="MeshInstance3D" parent="Start/mesa1/Sonar" unique_id=1950493395]
-transform = Transform3D(0.3, 0, 0, 0, -1.3113417e-08, 0.3, 0, -0.3, -1.3113417e-08, -21.51348, 1.1677669, -6.331869)
-top_level = true
-visible = false
-mesh = SubResource("CapsuleMesh_tu74e")
-surface_material_override/0 = SubResource("StandardMaterial3D_nd61g")
+transform = Transform3D(-8.742278e-08, 7.549791e-08, -1, -1, 7.54979e-08, 8.7422784e-08, 7.549791e-08, 1, 7.54979e-08, 0, 0, 9.505861)
 
 [node name="btn_doppler" parent="Start/mesa1/Sonar" unique_id=1245861682 instance=ExtResource("3_xhal0")]
-transform = Transform3D(2.919549, 0, 0, 0, 3.765, -1.7763568e-14, 0, 2.842171e-14, 1.088, -0.46359253, 0.22582626, 9.214949)
+transform = Transform3D(7.193731e-15, -4.8082526e-08, -2.92, -3.765, -4.8082526e-08, 0, -1.6457338e-07, 1.1, -1.2763725e-07, -0.46359253, 0.22582626, 9.214949)
 visible = false
 prompt_message = "Pegar o Doppler"
 
